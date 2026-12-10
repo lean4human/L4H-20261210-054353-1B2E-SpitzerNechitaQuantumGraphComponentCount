@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054353-1B2E-SpitzerNechitaQuantumGraphComponentCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact number of connected components of $X_{A,\\cdot,C}$ by proving the following formula for every $n,A,C,d$ satisfying the assumptions. Let $c$ count the connected components of the strange graph $\\mathfrak{G}(A,C)$, whose distinct vertices $i,j$ are adjacent when the block on $(i,j),(j,i)$ is nonzero. Let $s_0$ count the components of this graph that consist of exactly two vertices $i,j$ joined by a strange edge, characterized by $A_{ij}=1/2$, with $d_i=d_j=0$. Then the number of quantum connected components is\n$$\nc+s_0.\n$$\nHere the quantum count is the largest $k$ for which there are $k$ nonzero orthogonal projections $P_1,\\dots,P_k$ on $\\mathbb{C}^n$ with $\\sum_s P_s=I$ and\n$$\nP_s G(P_tZ)=0 \\qquad (s\\ne t,\\ Z\\in M_n(\\mathbb{C})).\n$$\nThe formula includes attainment of $k=c+s_0$ and an upper bound on every such $k$. A two-vertex strange component with two loopless vertices contributes one extra quantum component at every phase.",
+          "title": "Spitzer and Nechita’s exact component count for diagonal-orthogonal quantum graphs with diagonal B",
+          "value": "The count uses the connected components of the strange graph and the loop status of the endpoints of its isolated strange edges. It gives the same extra component at every phase and explains the doubling example in Proposition 4.13."
+        },
+        "zh": {
+          "statement": "证明下列公式，求出满足假设的任意 $n,A,C,d$ 所对应的 $X_{A,\\cdot,C}$ 的确切连通分量数。怪图 $\\mathfrak{G}(A,C)$ 中，不同的顶点 $i,j$ 相邻当且仅当坐标 $(i,j),(j,i)$ 上的块非零。记该图的连通分量数为 $c$。记其中恰由两个顶点 $i,j$ 和连接它们的一条怪边组成、且 $d_i=d_j=0$ 的连通分量数为 $s_0$。这里怪边由 $A_{ij}=1/2$ 刻画。则量子连通分量数为\n$$\nc+s_0.\n$$\n这里量子连通分量数指满足如下条件的最大 $k$。存在 $\\mathbb{C}^n$ 上的 $k$ 个非零正交投影 $P_1,\\dots,P_k$，使得 $\\sum_s P_s=I$，并且\n$$\nP_s G(P_tZ)=0 \\qquad (s\\ne t,\\ Z\\in M_n(\\mathbb{C})).\n$$\n公式断言 $k=c+s_0$ 可以达到，并给出每个可行 $k$ 的上界。两个端点均无自环的两顶点怪边分量，在任意相位下都多贡献一个量子连通分量。",
+          "title": "Spitzer 与 Nechita 对角正交量子图的确切连通分量数（B 为对角矩阵）",
+          "value": "该公式使用怪图的连通分量和每条孤立怪边两端的自环状态。符合条件的怪边在任意相位下都多贡献一个量子连通分量，这解释了命题 4.13 的翻倍例子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gian Luca Spitzer",
+          "Ion Nechita"
+        ],
+        "locator": "§5 (Conclusion), p. 58, paragraph beginning “Another direction concerns the connectedness equivalence,” the exact count for the family with diagonal B and the role of isolated strange edges of phase π (content/conclusion.tex, line 8).",
+        "path": "README.md",
+        "prior_credit": "Spitzer and Nechita prove the general lower bound in Proposition 4.10 and give a phase-π doubling example in Proposition 4.13. The fixed TrureTuring theorem proves the attained exact count for the full family with diagonal B, at every strange-edge phase.",
+        "revision": "9c9ba997fd207d06f8dab930100c51fd745639c4",
+        "sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d"
+      },
+      "state": "preparing",
+      "target_digest": "6641f84f5f26344338fc823b272888c58c2abb4066a951009772f7823e5b9413"
+    }
+  }
 }
