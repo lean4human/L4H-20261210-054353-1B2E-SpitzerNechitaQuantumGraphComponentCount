@@ -24,6 +24,30 @@
           "value": "该公式使用怪图的连通分量和每条孤立怪边两端的自环状态。符合条件的怪边在任意相位下都多贡献一个量子连通分量，这解释了命题 4.13 的翻倍例子。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension-zero instance has the empty resolution. Singleton components count once. A strange two-vertex component counts twice exactly when both endpoints are loopless.",
+        "correspondence": {
+          "conclusion": "The greatest admissible quantum component count is c plus the number of complete two-vertex strange components with two loopless endpoints.",
+          "correspondence": "The claim supplies the count requested by the paper, with separate attainment and maximality requirements. The phase-π case is included through the rank-one block classification.",
+          "definitions": "Propositions 2.9 and 3.10, Eq. (4), Definition 3.17 and §4.1 Eq. (5) supply the realignment, admissibility, strange graph and projection resolution used in the target.",
+          "hypotheses": "The common diagonals and B = Diag(d) specialize the triple to X with a middle dot. The remaining conditions require a Hermitian idempotent realignment and undirectedness.",
+          "reviewer": "site-review-Qxknc1Hj5jrVRhMrjseTKdXHgGiYAESYhedXYnuvkuI",
+          "scope": "The proposition covers the undirected family with diagonal B, including the paper’s simple loopless case d = 0 and its extension to allowed endpoint loops and the empty dimension.",
+          "source_statement": "The exact-count question is the sentence in arXiv v3 §5 p. 58 following the reference to Proposition 4.13, including its clause on isolated strange edges of phase π."
+        },
+        "dependencies": "The target uses Mathlib only. The citation proof imports the TrureTuring declaration from the fixed revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "n is natural, A and C are complex n by n matrices, and d is a complex vector. Fin n indexes the same vertices as the paper’s [n] under a shift of the origin.",
+        "evidence": {
+          "audit_sha256": "9c76a1eb735746ff8e5c7909bb98ef42d2be53e4bdf7dda728fbe0d92ab4cc7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa7802a2ffc0899de827c2fc2c4540ae74f1456c5a8c8a9fdbe91ea6eee42235"
+        },
+        "nonvacuity": "The zero graph in every positive dimension meets the hypotheses and is resolved by the coordinate projections. The phase-π example exhibits a positive correction term.",
+        "preparer": "site-publication-9c9ba997fd207d06f8dab930100c51fd745639c4",
+        "reviewer": "site-review-Qxknc1Hj5jrVRhMrjseTKdXHgGiYAESYhedXYnuvkuI",
+        "source_sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d",
+        "target_digest": "6641f84f5f26344338fc823b272888c58c2abb4066a951009772f7823e5b9413"
+      },
       "source": {
         "authors": [
           "Gian Luca Spitzer",
@@ -35,7 +59,7 @@
         "revision": "9c9ba997fd207d06f8dab930100c51fd745639c4",
         "sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6641f84f5f26344338fc823b272888c58c2abb4066a951009772f7823e5b9413"
     }
   }
