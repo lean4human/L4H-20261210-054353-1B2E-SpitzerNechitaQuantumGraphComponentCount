@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the index set is empty and both equalities are vacuous. For n = 1 they fix the only entry of each matrix.",
+      "clause": "family_and_diagonals",
+      "conclusion": "The resulting family is exactly the diagonal-B specialization asked about in §5, with positive dimensions covered and a consistent empty-matrix extension.",
+      "definitions": "The dot in the middle slot denotes B = diag A, and the variable d records that common diagonal. This is the p. 19 convention following Proposition 3.10.",
+      "dependencies": "The binder types use Mathlib complex numbers, finite indices and square matrices. The middle-slot convention comes from arXiv v3 p. 19.",
+      "hypotheses": "The two diagonal hypotheses impose Aii = Cii = di, which gives diag A = diag B = diag C with B fixed by d.",
+      "nonvacuity": "For every positive n, the all-zero A, C and d satisfy the common diagonal and all three projector and undirectedness hypotheses.",
+      "quantifiers": "The outer universal binders run over natural dimensions, two complex square matrices, and one complex vector on Fin n. Both diagonal identities run over every index.",
+      "scope_and_credit": "Spitzer and Nechita specify the X family and pose the question. The quantified exact-count formula is the registered TrureTuring answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the direct sum consists of B alone. At n = 0 the reindexed matrix has zero rows and columns.",
+      "clause": "realigned_blocks",
+      "conclusion": "The diagonal part and each AC block give exactly the direct-sum matrix of arXiv v3 Eq. (4) with the order (i,j),(j,i).",
+      "definitions": "On diagonal-coordinate rows the Lean function picks the corresponding di. On any off-diagonal row its only potentially nonzero positions are the row itself and its reversed pair.",
+      "dependencies": "The block matrix comes from realignment in Lemma 3.9 and the equation in the proof of Proposition 3.10. Its Lean type is a matrix on Fin n × Fin n.",
+      "hypotheses": "As B is diagonal, the diagonal-coordinate summand has entries di and vanishes between different diagonal coordinates.",
+      "nonvacuity": "For n = 2 the single unordered pair can carry a rank-two identity block while the diagonal-coordinate block is zero.",
+      "quantifiers": "The formula applies to every pair of ordered-pair coordinates, with one displayed two-by-two block for each unordered pair represented by i < j.",
+      "scope_and_credit": "The direct-sum representation is in the original paper. The frozen matrix function gives a coordinate form for its diagonal-B case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original simple-graph convention on p. 10 gives d = 0 here via Proposition 3.10(5). The theorem includes this case and also permits nonzero diagonal projections.",
+      "clause": "projector_and_undirectedness",
+      "conclusion": "These assumptions give precisely the projector and undirectedness conditions on the diagonal-B family from Propositions 2.9 and 3.10.",
+      "definitions": "Since Aii = di and B = Diag(d), A − B is zero on the diagonal and agrees with A elsewhere, as does offDiagonal A in Lean.",
+      "dependencies": "The Hermitian matrix predicate expresses equality to the conjugate transpose. Matrix multiplication expresses the stated idempotence.",
+      "hypotheses": "R is Hermitian and idempotent. Proposition 3.10 also calls for Hermiticity of the off-diagonal part of A and transpose symmetry of B, automatic for diagonal B.",
+      "nonvacuity": "The zero matrix R is a Hermitian idempotent and the zero off-diagonal part of A is Hermitian, including in positive dimensions.",
+      "quantifiers": "Each of the three matrix conditions applies to every admissible choice of n, A, C and d. Matrix equalities hold on the full respective index set.",
+      "scope_and_credit": "The projector equivalence and graph conditions come from Spitzer and Nechita. The theorem applies the exact count to the full admissible diagonal-B family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the single term is Z11 d1. In dimension zero the definition has no output coordinates.",
+      "clause": "adjacency",
+      "conclusion": "The frozen double sum multiplies each Zab by the corresponding R entry, giving the matrix entries of the operator used in the quantum component predicate.",
+      "definitions": "Inverse realignment sends the coefficient of input entry Zab in output entry ik to the realigned entry with row (i,a) and column (k,b).",
+      "dependencies": "Proposition 2.9 identifies realignment with the Choi convention. The fixed Lean module shows the identical coordinate sum on a matrix unit at lines 299–308.",
+      "hypotheses": "The adjacency is defined by the coefficient identity for all A, C and d. Hermitian idempotence and the off-diagonal condition specify its use as an undirected quantum graph.",
+      "nonvacuity": "A nonzero matrix unit input selects a single realigned column-index contribution in each output entry. This checks which input indices the sum binds.",
+      "quantifiers": "For every complex matrix input Z and every output pair i,k, both inner indices range independently over the full finite vertex index set.",
+      "scope_and_credit": "The operator X and its realignment convention are from the paper. The target uses a matrix-valued function for the action on each input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries leave adjacency on distinct vertices unchanged. An isolated vertex contributes one graph component, and the empty index set contributes none.",
+      "clause": "strange_graph_count",
+      "conclusion": "The disjunction of the four nonzero entries expresses exactly whether the block is nonzero. The component cardinality at Target.lean lines 47–50 gives c.",
+      "definitions": "Under admissibility the off-diagonal two-by-two blocks are zero, rank-two identity, or rank-one strange. Any nonzero block therefore furnishes an edge of Definition 3.17.",
+      "dependencies": "Proposition 3.10 and the classification on pp. 23–24 justify the simple graph predicate. Mathlib supplies connected components and their finite cardinality.",
+      "hypotheses": "The rank classification uses Hermiticity and idempotence of R and equality of the off-diagonal A entries from undirectedness.",
+      "nonvacuity": "For the zero A and C on a positive dimension every vertex is isolated, so the graph component count meets the familiar empty-graph case.",
+      "quantifiers": "Adjacency ranges over distinct vertices in Fin n, and the count ranges over all connected components of the resulting finite simple graph.",
+      "scope_and_credit": "Definition 3.17 belongs to Spitzer and Nechita. Forgetting edge type and phase for c preserves the graph connectedness used by that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex, a rank-two classical pair, a pair with a loop, and any connected component with at least three vertices fall outside the counted subtype.",
+      "clause": "exceptional_component_count",
+      "conclusion": "Only a component consisting of a single strange edge with both endpoints loopless is counted in s_0. Counting the component itself avoids duplication by endpoint order.",
+      "definitions": "The strange edge is the rank-one block with Aij = 1/2. The two conditions di = dj = 0 mean both endpoints are loopless in the diagonal-B family.",
+      "dependencies": "Definition 3.17 fixes the form of a strange edge, and Proposition 3.10(5) on each diagonal-B two-vertex block reads as both diagonal entries vanishing.",
+      "hypotheses": "The half-entry characterization uses the admissible rank classification. The target constrains the diagonals of the two endpoints through their common vector d.",
+      "nonvacuity": "The loopless, two-vertex phase-π block in Proposition 4.13 has precisely the exceptional component described by this predicate.",
+      "quantifiers": "The subtype ranges over whole graph components. For each counted component there exist distinct vertices i and j whose two-element set is its entire support.",
+      "scope_and_credit": "The paper singles out the phase-π example. The exceptional-component predicate for every strange-edge phase belongs to the exact count proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive n the one-element family with P = I has no distinct indices. At n = 0 the only possible witness count is zero because the only matrix is zero.",
+      "clause": "quantum_resolution",
+      "conclusion": "The diagram in Eq. (5) is the zero map L_Ps composed with G composed with L_Pt. Its evaluation at every Z gives the Lean cross-term equation.",
+      "definitions": "A star projection is self-adjoint and idempotent. A finite family of such projections summing to I has pairwise orthogonal ranges, as used on p. 26.",
+      "dependencies": "The correspondence uses Definition 2.14, Eq. (5), and Mathlib star projections and finite sums over Fin k.",
+      "hypotheses": "The witnesses resolve the identity exactly. Their nonzero condition comes from §4.1, Eq. (5) and its surrounding text.",
+      "nonvacuity": "The identity projection is nonzero for n > 0. For G equal to zero, the standard coordinate projections give an n-element resolution.",
+      "quantifiers": "For a candidate k there exists a family indexed by Fin k. Each member is nonzero, and the cross-term equation holds for every ordered pair s ≠ t and every matrix Z.",
+      "scope_and_credit": "The quantum component predicate is from Spitzer and Nechita. The frozen Lean statement expands its left multiplication into ordinary matrix multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty instance has c = s_0 = k = 0. A singleton has c = 1 and s_0 = 0, and a loopless strange pair has c = s_0 = 1.",
+      "clause": "greatest_attained_count",
+      "conclusion": "The equality gives the exact maximum, with both attainment of c + s_0 and an upper bound on every admissible k, covering the request in §5.",
+      "definitions": "The set in IsGreatest consists of natural numbers admitting the quantum resolution. Its proposed greatest element adds the two component cardinalities.",
+      "dependencies": "The frozen target uses Mathlib IsGreatest. The fixed upstream result provides its attainment and upper-bound branches at lines 977–984.",
+      "hypotheses": "The formula keeps all five input hypotheses and lets the phase of any rank-one block vary freely within the projector conditions.",
+      "nonvacuity": "For an empty-edge graph on n > 0 vertices the formula gives n and the coordinate projections give a resolution of that size.",
+      "quantifiers": "For every admissible n, A, C and d, IsGreatest asserts that the value is admissible and that every witness count k is at most that value.",
+      "scope_and_credit": "Spitzer and Nechita ask for the count and give the lower bound and doubling example. TrureTuring proves the exact count for all admissible diagonals and phases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa7802a2ffc0899de827c2fc2c4540ae74f1456c5a8c8a9fdbe91ea6eee42235",
+  "repository": "lean4human/L4H-20261210-054353-1B2E-SpitzerNechitaQuantumGraphComponentCount",
+  "reviewer_operation": "site-review-Qxknc1Hj5jrVRhMrjseTKdXHgGiYAESYhedXYnuvkuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv v3 p. 58 §5 asks for the exact count of X with a middle dot and specifically the role of isolated strange edges of phase π. The eight clauses account for the family and all input hypotheses through Proposition 3.10, the realignment and its inverse through Eq. (4) and Proposition 2.9, the graph and exceptional pair through Definition 3.17 and the loop criterion on pp. 18–19, and quantum feasibility through Eq. (5). The maximum includes attainment and the universal upper bound. The all-phase formula is credited to the fixed TrureTuring result. For the paper’s loopless convention, setting d to zero recovers the entire requested family.",
+  "source_digest": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d",
+  "target_id": "proposition"
+}

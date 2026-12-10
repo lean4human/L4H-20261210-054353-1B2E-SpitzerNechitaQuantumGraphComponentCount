@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a natural number, $A,C\\in M_n(\\mathbb{C})$, and $d\\in\\mathbb{C}^n$ with $A_{ii}=C_{ii}=d_i$ for every $i$. Put $B=\\operatorname{Diag}(d)$.",
+      "id": "family_and_diagonals",
+      "lean_fragment": "∀ (n : ℕ) (A C : Mat n) (d : Fin n → ℂ),\n    (∀ i, A i i = d i) → (∀ i, C i i = d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the coordinates indexed by ordered pairs, define the realigned matrix $R$ as the direct sum of $B$ on the diagonal coordinates $(i,i)$ and the blocks\n$$\nR_{\\{(i,j),(j,i)\\}}=\n\\begin{pmatrix} A_{ij} & C_{ij}\\\\ C_{ji} & A_{ji} \\end{pmatrix}\n\\qquad (i<j).\n$$",
+      "id": "realigned_blocks",
+      "lean_fragment": "noncomputable def QuantumGraphComponentCount.realignedProjector {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n  fun p q =>\n    if p.1 = p.2 then\n      if q = (p.1, p.1) then d p.1 else 0\n    else if q = p then A p.1 p.2\n    else if q = (p.2, p.1) then C p.1 p.2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $R^\\ast=R$, $R^2=R$, and $(A-B)^\\ast=A-B$.",
+      "id": "projector_and_undirectedness",
+      "lean_fragment": "(realignedProjector A C d).IsHermitian →\n    realignedProjector A C d * realignedProjector A C d = realignedProjector A C d →\n    (offDiagonal A).IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency operator $G=X_{A,\\cdot,C}$ has entries\n$$\nG(Z)_{ik}=\\sum_{a,b=1}^n Z_{ab}R_{(i,a),(k,b)}.\n$$",
+      "id": "adjacency",
+      "lean_fragment": "noncomputable def QuantumGraphComponentCount.adjacency {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) (Z : Mat n) : Mat n :=\n  fun i k => ∑ a, ∑ b, Z a b * realignedProjector A C d (i, a) (k, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c$ count the connected components of the strange graph $\\mathfrak{G}(A,C)$, whose distinct vertices $i,j$ are adjacent when the block on $(i,j),(j,i)$ is nonzero.",
+      "id": "strange_graph_count",
+      "lean_fragment": "def QuantumGraphComponentCount.underlyingGraph {n : ℕ} (A C : Mat n) : SimpleGraph (Fin n) where\n  Adj i j := i ≠ j ∧ (A i j ≠ 0 ∨ A j i ≠ 0 ∨ C i j ≠ 0 ∨ C j i ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_0$ count the components of this graph that consist of exactly two vertices $i,j$ joined by a strange edge, characterized by $A_{ij}=1/2$, with $d_i=d_j=0$.",
+      "id": "exceptional_component_count",
+      "lean_fragment": "def QuantumGraphComponentCount.IsLoopFreeStrangeComponent {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) (Q : (underlyingGraph A C).ConnectedComponent) : Prop :=\n  ∃ i j : Fin n, i ≠ j ∧ Q.supp = {i, j} ∧\n    (underlyingGraph A C).Adj i j ∧ A i j = (1 / 2 : ℂ) ∧ d i = 0 ∧ d j = 0\n\nnoncomputable def QuantumGraphComponentCount.graphComponentCount {n : ℕ}\n    (A C : Mat n) : ℕ := by\n  classical\n  exact Fintype.card (underlyingGraph A C).ConnectedComponent\n\nnoncomputable def QuantumGraphComponentCount.loopFreeStrangeComponentCount {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) : ℕ := by\n  classical\n  exact Fintype.card {Q : (underlyingGraph A C).ConnectedComponent //\n    IsLoopFreeStrangeComponent A C d Q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the quantum count is the largest $k$ for which there are $k$ nonzero orthogonal projections $P_1,\\dots,P_k$ on $\\mathbb{C}^n$ with $\\sum_s P_s=I$ and\n$$\nP_s G(P_tZ)=0 \\qquad (s\\ne t,\\ Z\\in M_n(\\mathbb{C})).\n$$",
+      "id": "quantum_resolution",
+      "lean_fragment": "def QuantumGraphComponentCount.HasComponents {n : ℕ} (G : Mat n → Mat n) (k : ℕ) : Prop :=\n  ∃ P : Fin k → Mat n,\n    (∀ s, IsStarProjection (P s) ∧ P s ≠ 0) ∧\n    (∑ s, P s) = 1 ∧\n    ∀ s t, s ≠ t → ∀ Z, P s * G (P t * Z) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula includes attainment of $k=c+s_0$ and an upper bound on every such $k$. A two-vertex strange component with two loopless vertices contributes one extra quantum component at every phase.",
+      "id": "greatest_attained_count",
+      "lean_fragment": "IsGreatest {k | HasComponents (adjacency A C d) k}\n      (graphComponentCount A C + loopFreeStrangeComponentCount A C d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c9ba997fd207d06f8dab930100c51fd745639c4",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition gives an attained maximum. It adds one quantum component to the graph count for each isolated strange edge whose two endpoints are loopless, at every phase.",
+      "credit": "Gian Luca Spitzer and Ion Nechita posed the question in §5 of Quantum Graph Theory by Example and proved Proposition 4.13. The fixed TrureTuring result gives the exact formula.",
+      "motivation": "Spitzer and Nechita ask for the exact number of components of the quantum graph with diagonal B. Their phase-π example shows that its strange graph can have fewer components than the quantum graph.",
+      "statement": "Determine the exact number of connected components of $X_{A,\\cdot,C}$ by proving the following formula for every $n,A,C,d$ satisfying the assumptions. Let $c$ count the connected components of the strange graph $\\mathfrak{G}(A,C)$, whose distinct vertices $i,j$ are adjacent when the block on $(i,j),(j,i)$ is nonzero. Let $s_0$ count the components of this graph that consist of exactly two vertices $i,j$ joined by a strange edge, characterized by $A_{ij}=1/2$, with $d_i=d_j=0$. Then the number of quantum connected components is\n$$\nc+s_0.\n$$\nHere the quantum count is the largest $k$ for which there are $k$ nonzero orthogonal projections $P_1,\\dots,P_k$ on $\\mathbb{C}^n$ with $\\sum_s P_s=I$ and\n$$\nP_s G(P_tZ)=0 \\qquad (s\\ne t,\\ Z\\in M_n(\\mathbb{C})).\n$$\nThe formula includes attainment of $k=c+s_0$ and an upper bound on every such $k$. A two-vertex strange component with two loopless vertices contributes one extra quantum component at every phase.",
+      "title": "Spitzer and Nechita’s exact component count for diagonal-orthogonal quantum graphs with diagonal B"
+    },
+    "zh": {
+      "contribution": "形式化命题给出可达到的最大分量数。对每条两个端点都无自环的孤立怪边，在怪图分量数上加一，对任意相位均成立。",
+      "credit": "原问题和相位为 π 的例子出自 Gian Luca Spitzer 与 Ion Nechita。确切计数公式由 TrureTuring 的固定声明证明。",
+      "motivation": "Spitzer 与 Nechita 在论文结语中询问 B 为对角矩阵时量子图的确切连通分量数。相位为 π 的翻倍例说明怪图分量数可能小于量子分量数。",
+      "statement": "证明下列公式，求出满足假设的任意 $n,A,C,d$ 所对应的 $X_{A,\\cdot,C}$ 的确切连通分量数。怪图 $\\mathfrak{G}(A,C)$ 中，不同的顶点 $i,j$ 相邻当且仅当坐标 $(i,j),(j,i)$ 上的块非零。记该图的连通分量数为 $c$。记其中恰由两个顶点 $i,j$ 和连接它们的一条怪边组成、且 $d_i=d_j=0$ 的连通分量数为 $s_0$。这里怪边由 $A_{ij}=1/2$ 刻画。则量子连通分量数为\n$$\nc+s_0.\n$$\n这里量子连通分量数指满足如下条件的最大 $k$。存在 $\\mathbb{C}^n$ 上的 $k$ 个非零正交投影 $P_1,\\dots,P_k$，使得 $\\sum_s P_s=I$，并且\n$$\nP_s G(P_tZ)=0 \\qquad (s\\ne t,\\ Z\\in M_n(\\mathbb{C})).\n$$\n公式断言 $k=c+s_0$ 可以达到，并给出每个可行 $k$ 的上界。两个端点均无自环的两顶点怪边分量，在任意相位下都多贡献一个量子连通分量。",
+      "title": "Spitzer 与 Nechita 对角正交量子图的确切连通分量数（B 为对角矩阵）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054353-1B2E-SpitzerNechitaQuantumGraphComponentCount",
+  "review_scope": {
+    "boundary_cases": "The dimension-zero instance has the empty resolution. Singleton components count once. A strange two-vertex component counts twice exactly when both endpoints are loopless.",
+    "correspondence": {
+      "conclusion": "The greatest admissible quantum component count is c plus the number of complete two-vertex strange components with two loopless endpoints.",
+      "correspondence": "The claim supplies the count requested by the paper, with separate attainment and maximality requirements. The phase-π case is included through the rank-one block classification.",
+      "definitions": "Propositions 2.9 and 3.10, Eq. (4), Definition 3.17 and §4.1 Eq. (5) supply the realignment, admissibility, strange graph and projection resolution used in the target.",
+      "hypotheses": "The common diagonals and B = Diag(d) specialize the triple to X with a middle dot. The remaining conditions require a Hermitian idempotent realignment and undirectedness.",
+      "reviewer": "site-review-Qxknc1Hj5jrVRhMrjseTKdXHgGiYAESYhedXYnuvkuI",
+      "scope": "The proposition covers the undirected family with diagonal B, including the paper’s simple loopless case d = 0 and its extension to allowed endpoint loops and the empty dimension.",
+      "source_statement": "The exact-count question is the sentence in arXiv v3 §5 p. 58 following the reference to Proposition 4.13, including its clause on isolated strange edges of phase π."
+    },
+    "dependencies": "The target uses Mathlib only. The citation proof imports the TrureTuring declaration from the fixed revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "domains": "n is natural, A and C are complex n by n matrices, and d is a complex vector. Fin n indexes the same vertices as the paper’s [n] under a shift of the origin.",
+    "nonvacuity": "The zero graph in every positive dimension meets the hypotheses and is resolved by the coordinate projections. The phase-π example exhibits a positive correction term.",
+    "preparer": "site-publication-9c9ba997fd207d06f8dab930100c51fd745639c4",
+    "reviewer": "site-review-Qxknc1Hj5jrVRhMrjseTKdXHgGiYAESYhedXYnuvkuI",
+    "source_sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d",
+    "target_digest": "6641f84f5f26344338fc823b272888c58c2abb4066a951009772f7823e5b9413"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gian Luca Spitzer",
+      "Ion Nechita"
+    ],
+    "locator": "§5 (Conclusion), p. 58, paragraph beginning “Another direction concerns the connectedness equivalence,” the exact count for the family with diagonal B and the role of isolated strange edges of phase π (content/conclusion.tex, line 8).",
+    "path": "README.md",
+    "prior_credit": "Spitzer and Nechita prove the general lower bound in Proposition 4.10 and give a phase-π doubling example in Proposition 4.13. The fixed TrureTuring theorem proves the attained exact count for the full family with diagonal B, at every strange-edge phase.",
+    "revision": "9c9ba997fd207d06f8dab930100c51fd745639c4",
+    "sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d"
+  },
+  "source_digest": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d",
+  "sources": {
+    "README.md": {
+      "sha256": "ba1f94b11bd5b5910e20c85005a52b1dad3f4e54b5119da288d2555fe9a53f6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev QuantumGraphComponentCount.Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℂ\n\nopen QuantumGraphComponentCount\n\n/-- The diagonal coordinates and the unordered pairs index the blocks of the realignment. -/\nnoncomputable def QuantumGraphComponentCount.realignedProjector {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n  fun p q =>\n    if p.1 = p.2 then\n      if q = (p.1, p.1) then d p.1 else 0\n    else if q = p then A p.1 p.2\n    else if q = (p.2, p.1) then C p.1 p.2 else 0\n\n/-- The inverse realignment of the projector, applied to a matrix. -/\nnoncomputable def QuantumGraphComponentCount.adjacency {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) (Z : Mat n) : Mat n :=\n  fun i k => ∑ a, ∑ b, Z a b * realignedProjector A C d (i, a) (k, b)\n\nnoncomputable def QuantumGraphComponentCount.offDiagonal {n : ℕ} (A : Mat n) : Mat n :=\n  fun i j => if i = j then 0 else A i j\n\n/-- Equation (5) of Spitzer and Nechita, applied to every matrix input. -/\ndef QuantumGraphComponentCount.HasComponents {n : ℕ} (G : Mat n → Mat n) (k : ℕ) : Prop :=\n  ∃ P : Fin k → Mat n,\n    (∀ s, IsStarProjection (P s) ∧ P s ≠ 0) ∧\n    (∑ s, P s) = 1 ∧\n    ∀ s t, s ≠ t → ∀ Z, P s * G (P t * Z) = 0\n\n/-- The simple graph of nonzero two-vertex blocks. -/\ndef QuantumGraphComponentCount.underlyingGraph {n : ℕ} (A C : Mat n) : SimpleGraph (Fin n) where\n  Adj i j := i ≠ j ∧ (A i j ≠ 0 ∨ A j i ≠ 0 ∨ C i j ≠ 0 ∨ C j i ≠ 0)\n  symm := ⟨by\n    intro i j h\n    exact ⟨h.1.symm, by tauto⟩⟩\n  loopless := ⟨by intro i; simp⟩\n\n/-- An entire graph component consisting of a strange edge with two loopless vertices. -/\ndef QuantumGraphComponentCount.IsLoopFreeStrangeComponent {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) (Q : (underlyingGraph A C).ConnectedComponent) : Prop :=\n  ∃ i j : Fin n, i ≠ j ∧ Q.supp = {i, j} ∧\n    (underlyingGraph A C).Adj i j ∧ A i j = (1 / 2 : ℂ) ∧ d i = 0 ∧ d j = 0\n\nnoncomputable def QuantumGraphComponentCount.graphComponentCount {n : ℕ}\n    (A C : Mat n) : ℕ := by\n  classical\n  exact Fintype.card (underlyingGraph A C).ConnectedComponent\n\nnoncomputable def QuantumGraphComponentCount.loopFreeStrangeComponentCount {n : ℕ}\n    (A C : Mat n) (d : Fin n → ℂ) : ℕ := by\n  classical\n  exact Fintype.card {Q : (underlyingGraph A C).ConnectedComponent //\n    IsLoopFreeStrangeComponent A C d Q}\n\n/-- The formula for the greatest attainable number of quantum components. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A C : Mat n) (d : Fin n → ℂ),\n    (∀ i, A i i = d i) → (∀ i, C i i = d i) →\n    (realignedProjector A C d).IsHermitian →\n    realignedProjector A C d * realignedProjector A C d = realignedProjector A C d →\n    (offDiagonal A).IsHermitian →\n    IsGreatest {k | HasComponents (adjacency A C d) k}\n      (graphComponentCount A C + loopFreeStrangeComponentCount A C d)\n",
+    "state": "preparing",
+    "target_digest": "6641f84f5f26344338fc823b272888c58c2abb4066a951009772f7823e5b9413"
+  },
+  "target_id": "proposition"
+}
